@@ -1,0 +1,1 @@
+{ "kind": "PulzrLatestPanel", "spec": { "format": { "unit": "decimal", "shortValues": false }, "labels": { "battery_mv": "Battery" }, "units": { "battery_mv": "mV", "temperature": "°C" }, "notes": { "temperature": "Internal" } } }

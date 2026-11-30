@@ -14,6 +14,14 @@ export interface PulzrLatestPanelOptions {
   /** Display names by series name. */
   labels?: Record<string, string>;
   /**
+   * A unit after a series' value, by series name: mV, °C. A milli unit (mV,
+   * mA, mW, mWh) at a thousand or more reads in its whole unit, the value as
+   * sent under it.
+   */
+  units?: Record<string, string>;
+  /** A word under a series' value in place of when it was read: its channel ("Internal"). */
+  notes?: Record<string, string>;
+  /**
    * Draw the series as channels of one quantity on a shared axis, with where
    * it should be, instead of as figures: a chamber's temperatures, a field's
    * moisture by depth.

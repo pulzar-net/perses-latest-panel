@@ -11,6 +11,8 @@ spec: close({
 	thresholds?: common.#thresholds
 	staleAfter?: number & >0
 	labels?: [string]: string
+	units?: [string]: string
+	notes?: [string]: string
 	scale?: close({
 		min?:    number
 		max?:    number

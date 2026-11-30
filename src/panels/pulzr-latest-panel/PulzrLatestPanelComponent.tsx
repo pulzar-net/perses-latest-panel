@@ -9,6 +9,7 @@ import { currentOf } from './current';
 import { hostPalette } from './palette';
 import type { PulzrLatestPanelProps } from './pulzr-latest-panel-types';
 import { thresholdColor } from './threshold';
+import { figureOf } from './unit';
 
 /** "just now" inside a minute, otherwise "5 minutes ago". */
 function ago(time: number, at: number): string {
@@ -65,28 +66,31 @@ export function PulzrLatestPanelComponent({ queryResults, spec }: PulzrLatestPan
     );
   }
 
+  // Figures: a label, the value with its unit beside it, and under it the
+  // value as sent, a note, or when it was read.
   return (
     <Box
       sx={{
         height: '100%',
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-        alignContent: 'center',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+        alignContent: 'start',
         gap: 2,
         px: 2,
+        py: 1,
         overflowY: 'auto',
       }}
     >
       {rows.map((now) => {
         const stale = spec.staleAfter !== undefined && at - now.time > spec.staleAfter * 1000;
-        const format = spec.formats?.[now.name] ?? spec.format;
+        const figure = now.value === null ? null : figureOf(now.value, spec.formats?.[now.name] ?? spec.format, spec.units?.[now.name]);
         return (
           <Stack key={now.name} spacing={0.25} sx={{ opacity: stale ? 0.5 : 1, minWidth: 0 }}>
-            <Typography variant="caption" color="text.secondary" noWrap>
+            <Typography variant="caption" color="text.secondary" fontWeight={600} noWrap>
               {spec.labels?.[now.name] ?? now.name}
             </Typography>
             <Typography
-              sx={{ fontSize: '1.75rem', fontWeight: 600, lineHeight: 1.2 }}
+              sx={{ fontSize: '1.25rem', fontWeight: 600, lineHeight: 1.2, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}
               color={
                 now.value === null
                   ? 'text.secondary'
@@ -94,10 +98,15 @@ export function PulzrLatestPanelComponent({ queryResults, spec }: PulzrLatestPan
               }
               noWrap
             >
-              {now.value === null ? '–' : formatValue(now.value, format)}
+              {figure ? figure.text : '–'}
+              {figure?.unit && (
+                <Box component="span" sx={{ ml: 0.5, fontSize: '0.75rem', fontWeight: 500, letterSpacing: 0, color: 'text.secondary' }}>
+                  {figure.unit}
+                </Box>
+              )}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {ago(now.time, at)}
+            <Typography variant="caption" color="text.secondary" noWrap>
+              {figure?.sent ?? spec.notes?.[now.name] ?? ago(now.time, at)}
             </Typography>
           </Stack>
         );

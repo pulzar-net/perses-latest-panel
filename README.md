@@ -25,6 +25,8 @@ spec:
 - `format` is Perses's unit and decimals; `formats` overrides it by series name.
 - `thresholds` color a value by the highest step it reaches.
 - `labels` rename series.
+- `units` put a unit after a series' value, by series name. A milli unit (`mV`, `mA`, `mW`, `mWh`) at a thousand or more reads in its whole unit to two places, the value as sent under it: 3548 mV is **3.55 V**, `3,548 mV`.
+- `notes` put a word under a series' value in place of when it was read: its channel, "Internal".
 
 It works with any time series datasource: each series' last value and its time. The query runs in instant mode, and a datasource's `metadata.latest` (`{value, time}` by series name) wins where present, as the [Pulzr Net datasource](https://github.com/pulzar-net/perses-pulzr-datasource) gives it, reaching back past the dashboard's range. Series labelled `band` are left out.
 
