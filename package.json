@@ -1,6 +1,6 @@
 {
   "name": "@pulzr/perses-latest-panel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
@@ -24,6 +24,7 @@
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
   "dependencies": {
+    "@pulzr/ui": "^0.2.0",
     "react-compiler-runtime": "^1.0.0"
   },
   "devDependencies": {
@@ -65,6 +66,7 @@
     "@emotion/react": "^11.7.1",
     "@emotion/styled": "^11.6.0",
     "@hookform/resolvers": "^5.9.1",
+    "@mui/material": "^6.1.10",
     "@perses-dev/client": "^0.56.0-beta.1",
     "@perses-dev/components": "^0.56.0-beta.1",
     "@perses-dev/dashboards": "^0.56.0-beta.1",
@@ -80,8 +82,7 @@
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-hook-form": "^7.87.0",
-    "use-resize-observer": "^10.0.0",
-    "@mui/material": "^6.1.10"
+    "use-resize-observer": "^10.0.0"
   },
   "files": [
     "lib/**/*",

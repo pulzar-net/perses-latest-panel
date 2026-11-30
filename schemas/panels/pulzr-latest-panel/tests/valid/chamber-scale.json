@@ -1,0 +1,7 @@
+{
+  "kind": "PulzrLatestPanel",
+  "spec": {
+    "labels": { "cham.t.upper": "Upper air", "cham.t.leaf": "Leaf" },
+    "scale": { "mark": "dot", "min": 15, "max": 40, "target": 35, "band": [25.9, 28.1] }
+  }
+}

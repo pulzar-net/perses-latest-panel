@@ -1,0 +1,6 @@
+{
+  "kind": "PulzrLatestPanel",
+  "spec": {
+    "scale": { "mark": "line" }
+  }
+}

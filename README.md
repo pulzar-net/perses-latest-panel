@@ -28,6 +28,18 @@ spec:
 
 It works with any time series datasource: each series' last value and its time. The query runs in instant mode, and a datasource's `metadata.latest` (`{value, time}` by series name) wins where present, as the [Pulzr Net datasource](https://github.com/pulzar-net/perses-pulzr-datasource) gives it, reaching back past the dashboard's range. Series labelled `band` are left out.
 
+## Scale
+
+With `scale`, the series are channels of one quantity on a shared axis rather than figures: a chamber's temperatures with their setpoint, a field's moisture by depth. `mark: bar` fills from the axis' start; `dot` marks the value alone, for a quantity with no meaningful zero. `target` draws a line across every channel and `band` shades where it should stay; `min` and `max` fix the axis. A series with no value is listed under the scale. It is [@pulzr/ui](https://github.com/pulzar-net/pulzr-ui)'s channel scale, the part a Pulzr device page draws, in the dashboard theme's colors.
+
+```yaml
+plugin:
+  kind: PulzrLatestPanel
+  spec:
+    format: { unit: decimal, decimalPlaces: 1 }
+    scale: { mark: dot, min: 15, max: 40, target: 35 }
+```
+
 ## Install
 
 Put the archive (`PulzrLatestPanel-<version>.tar.gz`, from the releases) in a folder listed in the Perses server's `plugin.archive_paths`, or `npm install @pulzr/perses-latest-panel` to embed it.

@@ -11,4 +11,11 @@ spec: close({
 	thresholds?: common.#thresholds
 	staleAfter?: number & >0
 	labels?: [string]: string
+	scale?: close({
+		min?:    number
+		max?:    number
+		target?: number
+		band?: [number, number]
+		mark?: "bar" | "dot"
+	})
 })

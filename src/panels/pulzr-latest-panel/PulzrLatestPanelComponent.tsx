@@ -2,9 +2,11 @@ import { Box, Stack, Typography, useTheme } from '@mui/material';
 import { formatValue } from '@perses-dev/components';
 import { useTimeRange } from '@perses-dev/plugin-system';
 import { formatDistanceStrict } from 'date-fns';
+import { ChannelScale, paletteVars } from '@pulzr/ui';
 import type { ReactElement } from 'react';
 
 import { currentOf } from './current';
+import { hostPalette } from './palette';
 import type { PulzrLatestPanelProps } from './pulzr-latest-panel-types';
 import { thresholdColor } from './threshold';
 
@@ -24,6 +26,32 @@ export function PulzrLatestPanelComponent({ queryResults, spec }: PulzrLatestPan
       <Stack height="100%" alignItems="center" justifyContent="center">
         <Typography color="text.secondary">No data</Typography>
       </Stack>
+    );
+  }
+
+  if (spec.scale) {
+    // Channels of one quantity on one axis: the channel scale a device's own
+    // page draws, in the board's colors.
+    const { scale } = spec;
+    const unitless = spec.format ?? { unit: 'decimal' as const };
+    return (
+      <Box height="100%" px={2} py={1} sx={{ overflowY: 'auto' }} style={paletteVars(hostPalette(theme))}>
+        <ChannelScale
+          mark={scale.mark ?? 'bar'}
+          min={scale.min}
+          max={scale.max}
+          target={scale.target}
+          band={scale.band}
+          targetLabel={scale.target === undefined ? undefined : `Target ${formatValue(scale.target, unitless)}`}
+          readings={rows.map((now) => ({
+            label: spec.labels?.[now.name] ?? now.name,
+            value: now.value,
+            text: now.value === null ? undefined : formatValue(now.value, spec.formats?.[now.name] ?? spec.format),
+            stale: spec.staleAfter !== undefined && at - now.time > spec.staleAfter * 1000,
+            title: ago(now.time, at),
+          }))}
+        />
+      </Box>
     );
   }
 

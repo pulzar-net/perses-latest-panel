@@ -13,6 +13,24 @@ export interface PulzrLatestPanelOptions {
   staleAfter?: number;
   /** Display names by series name. */
   labels?: Record<string, string>;
+  /**
+   * Draw the series as channels of one quantity on a shared axis, with where
+   * it should be, instead of as figures: a chamber's temperatures, a field's
+   * moisture by depth.
+   */
+  scale?: LatestScale;
+}
+
+export interface LatestScale {
+  /** The axis; taken from the values, target and band when not given. */
+  min?: number;
+  max?: number;
+  /** A line across every channel: the setpoint. */
+  target?: number;
+  /** A shaded range on the axis: where it should stay. */
+  band?: [number, number];
+  /** `bar` fills from the axis' start (a level, a share); `dot` marks the value, for a quantity with no meaningful zero. */
+  mark?: 'bar' | 'dot';
 }
 
 export type PulzrLatestPanelProps = PanelProps<PulzrLatestPanelOptions, TimeSeriesData>;
