@@ -36,13 +36,13 @@ export function PulzrLatestPanelComponent({ queryResults, spec }: PulzrLatestPan
     const { scale } = spec;
     const unitless = spec.format ?? { unit: 'decimal' as const };
     // Series that say where it should be are the line and the band, not channels.
-    const latest = (name: string | undefined) => rows.find((r) => r.name === name)?.value ?? undefined;
+    const latest = (name: string | undefined): number | undefined => rows.find((r) => r.name === name)?.value ?? undefined;
     const target = scale.target ?? latest(scale.targetSeries) ?? undefined;
     const low = latest(scale.bandSeries?.[0]);
     const high = latest(scale.bandSeries?.[1]);
-    const band: [number, number] | undefined = scale.band ?? (low != null && high != null ? [low, high] : undefined);
+    const band: [number, number] | undefined = scale.band ?? (low !== undefined && high !== undefined ? [low, high] : undefined);
     const marks = new Set([scale.targetSeries, ...(scale.bandSeries ?? [])].filter(Boolean));
-    const suffix = (text: string) => (scale.unit ? `${text} ${scale.unit}` : text);
+    const suffix = (text: string): string => (scale.unit ? `${text} ${scale.unit}` : text);
     return (
       <Box height="100%" px={2} py={1} sx={{ overflowY: 'auto' }} style={paletteVars(hostPalette(theme))}>
         <ChannelScale
@@ -52,7 +52,7 @@ export function PulzrLatestPanelComponent({ queryResults, spec }: PulzrLatestPan
           unit={scale.unit}
           target={target}
           band={band}
-          targetLabel={target == null ? undefined : `${spec.labels?.[scale.targetSeries ?? ''] ?? 'Target'} ${suffix(formatValue(target, unitless))}`}
+          targetLabel={target === undefined ? undefined : `${spec.labels?.[scale.targetSeries ?? ''] ?? 'Target'} ${suffix(formatValue(target, unitless))}`}
           bandLabel={band ? `${suffix(`${formatValue(band[0], unitless)}–${formatValue(band[1], unitless)}`)}` : undefined}
           readings={rows.filter((now) => !marks.has(now.name)).map((now) => ({
             label: spec.labels?.[now.name] ?? now.name,
