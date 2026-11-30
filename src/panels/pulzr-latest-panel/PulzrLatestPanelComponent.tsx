@@ -34,19 +34,29 @@ export function PulzrLatestPanelComponent({ queryResults, spec }: PulzrLatestPan
     // page draws, in the board's colors.
     const { scale } = spec;
     const unitless = spec.format ?? { unit: 'decimal' as const };
+    // Series that say where it should be are the line and the band, not channels.
+    const latest = (name: string | undefined) => rows.find((r) => r.name === name)?.value ?? undefined;
+    const target = scale.target ?? latest(scale.targetSeries) ?? undefined;
+    const low = latest(scale.bandSeries?.[0]);
+    const high = latest(scale.bandSeries?.[1]);
+    const band: [number, number] | undefined = scale.band ?? (low != null && high != null ? [low, high] : undefined);
+    const marks = new Set([scale.targetSeries, ...(scale.bandSeries ?? [])].filter(Boolean));
+    const suffix = (text: string) => (scale.unit ? `${text} ${scale.unit}` : text);
     return (
       <Box height="100%" px={2} py={1} sx={{ overflowY: 'auto' }} style={paletteVars(hostPalette(theme))}>
         <ChannelScale
           mark={scale.mark ?? 'bar'}
           min={scale.min}
           max={scale.max}
-          target={scale.target}
-          band={scale.band}
-          targetLabel={scale.target === undefined ? undefined : `Target ${formatValue(scale.target, unitless)}`}
-          readings={rows.map((now) => ({
+          unit={scale.unit}
+          target={target}
+          band={band}
+          targetLabel={target == null ? undefined : `${spec.labels?.[scale.targetSeries ?? ''] ?? 'Target'} ${suffix(formatValue(target, unitless))}`}
+          bandLabel={band ? `${suffix(`${formatValue(band[0], unitless)}–${formatValue(band[1], unitless)}`)}` : undefined}
+          readings={rows.filter((now) => !marks.has(now.name)).map((now) => ({
             label: spec.labels?.[now.name] ?? now.name,
             value: now.value,
-            text: now.value === null ? undefined : formatValue(now.value, spec.formats?.[now.name] ?? spec.format),
+            text: now.value === null ? undefined : suffix(formatValue(now.value, spec.formats?.[now.name] ?? spec.format)),
             stale: spec.staleAfter !== undefined && at - now.time > spec.staleAfter * 1000,
             title: ago(now.time, at),
           }))}

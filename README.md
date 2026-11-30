@@ -30,7 +30,7 @@ It works with any time series datasource: each series' last value and its time. 
 
 ## Scale
 
-With `scale`, the series are channels of one quantity on a shared axis rather than figures: a chamber's temperatures with their setpoint, a field's moisture by depth. `mark: bar` fills from the axis' start; `dot` marks the value alone, for a quantity with no meaningful zero. `target` draws a line across every channel and `band` shades where it should stay; `min` and `max` fix the axis. A series with no value is listed under the scale. It is [@pulzr/ui](https://github.com/pulzar-net/pulzr-ui)'s channel scale, the part a Pulzr device page draws, in the dashboard theme's colors.
+With `scale`, the series are channels of one quantity on a shared axis rather than figures: a chamber's temperatures with their setpoint, a field's moisture by depth. `mark: bar` fills from the axis' start; `dot` marks the value alone, for a quantity with no meaningful zero. `target` draws a line across every channel and `band` shades where it should stay; `targetSeries` and `bandSeries` take them from series instead (a setpoint the device reports), which are then not drawn as channels. `min` and `max` fix the axis; `unit` follows each value. A series with no value is listed under the scale. It is [@pulzr/ui](https://github.com/pulzar-net/pulzr-ui)'s channel scale, the part a Pulzr device page draws, in the dashboard theme's colors.
 
 ```yaml
 plugin:

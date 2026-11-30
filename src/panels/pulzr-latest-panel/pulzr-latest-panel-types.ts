@@ -31,6 +31,12 @@ export interface LatestScale {
   band?: [number, number];
   /** `bar` fills from the axis' start (a level, a share); `dot` marks the value, for a quantity with no meaningful zero. */
   mark?: 'bar' | 'dot';
+  /** A series that is the target rather than a channel: its latest value is the line. */
+  targetSeries?: string;
+  /** Two series, low and high, whose latest values are the band. */
+  bandSeries?: [string, string];
+  /** After each value and the axis' last tick: "°C". */
+  unit?: string;
 }
 
 export type PulzrLatestPanelProps = PanelProps<PulzrLatestPanelOptions, TimeSeriesData>;

@@ -17,5 +17,8 @@ spec: close({
 		target?: number
 		band?: [number, number]
 		mark?: "bar" | "dot"
+		targetSeries?: string
+		bandSeries?: [string, string]
+		unit?: string
 	})
 })
